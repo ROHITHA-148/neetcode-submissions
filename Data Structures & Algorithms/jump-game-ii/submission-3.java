@@ -1,0 +1,21 @@
+class Solution {
+    public int jump(int[] nums) {
+        int maxReach=0;
+        int currentEnd=0;
+        int jumps=0;
+        if(nums.length==0){
+            return 0;
+        }
+       for(int i=0;i<nums.length-1;i++){
+            maxReach=Math.max(maxReach, nums[i]+i);
+            if(i==currentEnd){
+            jumps++;
+            currentEnd=maxReach;
+            }
+        }
+ return jumps;
+            
+        }
+       
+    }
+
